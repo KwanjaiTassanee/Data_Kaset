@@ -101,6 +101,10 @@
         </div>
       </div>
 
+      <div id="editBar" class="edit-bar hidden">
+        ✏️ กำลังแก้ไขข้อมูลลำดับที่ <b id="editNoLabel"></b>
+        <button type="button" class="btn ghost" onclick="cancelEdit()">ยกเลิกการแก้ไข</button>
+      </div>
       <button class="btn" id="saveBtn" onclick="save()">💾 บันทึกข้อมูล</button>
     </div>
 
@@ -126,7 +130,9 @@
       <div class="card">
         <div class="sec-title">รายการข้อมูลทั้งหมด</div>
         <div class="toolbar">
-          <input id="search" placeholder="🔍 ค้นหา ชื่อ / ตำบล / อำเภอ / จังหวัด / อาชีพ…" oninput="renderTable()">
+          <input id="search" placeholder="🔍 ค้นหา ชื่อ / ตำบล / อำเภอ / จังหวัด / อาชีพ…" oninput="onFilterChange()">
+          <select id="filterProvince" onchange="onFilterChange()"><option value="">ทุกจังหวัด</option></select>
+          <select id="filterOcc" onchange="onFilterChange()"><option value="">ทุกพืช/อาชีพหลัก</option></select>
           <button class="btn ghost" onclick="loadData()">↻ รีเฟรช</button>
           <button class="btn ghost" onclick="downloadCSV()">⬇️ CSV</button>
           <button class="btn ghost" onclick="downloadExcel()">⬇️ Excel</button>
@@ -134,14 +140,17 @@
         <div class="tbl-wrap">
           <table id="tbl">
             <thead><tr>
+              <th class="col-manage">จัดการ</th>
               <th>ลำดับ</th><th>ชื่อ - สกุล</th><th>บ้านเลขที่</th><th>หมู่</th><th>จังหวัด</th><th>อำเภอ</th><th>ตำบล</th><th>เบอร์โทร</th>
               <th>อาชีพหลัก</th><th>ไร่(หลัก)</th><th>งาน(หลัก)</th><th>ตร.วา(หลัก)</th><th>ราคา/กก.หลัก</th><th>ปริมาณหลัก(กก.)</th><th>รายได้หลัก</th><th>ต้นทุนหลัก</th><th>เป้าหมาย</th>
-              <th>อาชีพเสริม</th><th>ไร่(เสริม)</th><th>งาน(เสริม)</th><th>ตร.วา(เสริม)</th><th>ราคา/กก.เสริม</th><th>ปริมาณเสริม(กก.)</th><th>รายได้เสริม</th><th>ต้นทุนเสริม</th><th>รายได้จริง</th><th>หมายเหตุ</th>
+              <th>อาชีพเสริม</th><th>ไร่(เสริม)</th><th>งาน(เสริม)</th><th>ตร.วา(เสริม)</th><th>ราคา/กก.เสริม</th><th>ปริมาณเสริม(กก.)</th><th>รายได้เสริม</th><th>ต้นทุนเสริม</th><th>รายได้จริง</th>
+              <th>หมายเหตุ</th>
             </tr></thead>
             <tbody id="tbody"></tbody>
           </table>
           <div class="empty" id="emptyMsg">กำลังโหลด…</div>
         </div>
+        <div class="pager" id="pager"></div>
       </div>
     </div>
   </div>
